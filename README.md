@@ -1,66 +1,101 @@
-## Foundry
+# StakingApp
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+StakingApp is a smart contract in Solidity that allows users to **stake a fixed amount of ERC20 tokens** and receive **ETH rewards** after a defined period.
 
-Foundry consists of:
+It includes a `StakingToken` contract and a full suite of **automated tests using Foundry** to validate the functionality.
 
--   **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
--   **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
--   **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
--   **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+---
 
-## Documentation
+## 📜 Features
 
-https://book.getfoundry.sh/
+- **Fixed staking amount**: configurable at deployment (`fixedStakingAmount`).
+- **ETH rewards** (`rewardPerPeriod`) distributed at the end of each `stakingPeriod`.
+- **Single deposit per user** (prevents multiple concurrent stakes).
+- **Token withdrawal at any time**.
+- **Access control** using `Ownable` for administrative functions.
+- **Comprehensive tests** using Foundry (`forge-std/Test.sol`).
 
-## Usage
+---
 
-### Build
+## 🛠 Technologies Used
 
-```shell
-$ forge build
+- [Solidity ^0.8.28](https://soliditylang.org/)
+- [OpenZeppelin Contracts](https://github.com/OpenZeppelin/openzeppelin-contracts)
+- [Foundry](https://book.getfoundry.sh/) for development and testing
+
+---
+
+## 📂 Project Structure
+
+```
+.
+├── src/
+│   ├── StakingApp.sol        # Main staking contract
+│   └── StakingToken.sol      # ERC20 token for staking
+├── test/
+│   ├── StakingAppTest.sol    # Staking contract tests
+│   └── StakingTokenTest.sol  # Token contract tests
+└── lib/
+    └── openzeppelin-contracts
 ```
 
-### Test
+---
 
-```shell
-$ forge test
+## ⚙️ Installation
+
+1. **Clone the repository**
+```bash
+git clone https://github.com/PVProu/StakingApp.git
+cd StakingApp
 ```
 
-### Format
-
-```shell
-$ forge fmt
+2. **Install dependencies**
+```bash
+forge install OpenZeppelin/openzeppelin-contracts
 ```
 
-### Gas Snapshots
+---
 
-```shell
-$ forge snapshot
+## 🧪 Running Tests
+
+To run all tests:
+```bash
+forge test
 ```
 
-### Anvil
-
-```shell
-$ anvil
+To see detailed logs:
+```bash
+forge test -vv
 ```
 
-### Deploy
+---
 
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
+## 🚀 Deployment
+
+Example deployment with custom parameters:
+```solidity
+stakingToken = new StakingToken("StakingToken", "STK");
+stakingApp = new StakingApp(
+    address(stakingToken),
+    ownerAddress,
+    stakingPeriod,       // in seconds
+    fixedStakingAmount,  // required tokens
+    rewardPerPeriod      // reward in ETH
+);
 ```
 
-### Cast
+---
 
-```shell
-$ cast <subcommand>
-```
+## 🔒 Security
 
-### Help
+- Uses `Ownable` to restrict administrative functions.
+- Limits one deposit per user to prevent abuse.
+- Validates the exact staking amount.
+- Requires enough ETH balance to pay rewards.
 
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+---
+
+## 📜 License
+
+This project is licensed under the **MIT License**.
+
